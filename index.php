@@ -30,11 +30,12 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
   :root[data-theme="dark"] { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --brand-d:#818cf8; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:18px 24px; font-weight:700; font-size:20px; display:flex; justify-content:space-between; align-items:center; max-width:900px; margin:0 auto; }
+  header { padding:12px 16px; font-weight:700; font-size:18px; display:flex; justify-content:space-between; align-items:center; gap:12px; max-width:1280px; margin:0 auto; }
+  header a { margin-right:14px !important; }
   header span { color:var(--brand); }
-  main { max-width:860px; margin:0 auto; padding:0 20px 60px; }
-  h1 { font-size:34px; line-height:1.2; margin:28px 0 8px; }
-  p.sub { color:var(--muted); margin:0 0 24px; }
+  main { max-width:1280px; margin:0 auto; padding:0 16px 40px; }
+  h1 { font-size:26px; line-height:1.2; margin:12px 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
   form { display:grid; gap:12px; }
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:4px; }
@@ -65,6 +66,12 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
   .actions { grid-column:2; grid-row:1 / span 3; display:flex; gap:8px; align-items:center; }
   .empty { color:var(--muted); text-align:center; padding:24px 0; }
   .login { max-width:380px; margin:12vh auto 0; }
+  @media (min-width:900px) {
+    #form { grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) 160px; align-items:end; }
+    #form .row { display:contents; }
+    #msg { grid-column:1 / -1; }
+    #msg:empty { display:none; }
+  }
   @media (max-width:560px) {
     header { padding:14px 16px; font-size:18px; gap:10px; }
     header a { display:block; margin:0 0 4px !important; }
