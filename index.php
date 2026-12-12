@@ -24,11 +24,10 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
 <meta name="robots" content="noindex">
 <title>Link Shortener</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="../theme.js"></script>
 <style>
   :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --brand-d:#4338ca; --ok:#059669; --err:#dc2626; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --brand-d:#818cf8; }
-  }
+  :root[data-theme="dark"] { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --brand-d:#818cf8; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
   header { padding:18px 24px; font-weight:700; font-size:20px; display:flex; justify-content:space-between; align-items:center; max-width:900px; margin:0 auto; }
@@ -97,7 +96,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
 <?php else: ?>
   <header>
     <div><a href="../" style="color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;margin-right:14px">← All tools</a>🔗 Link<span>Short</span></div>
-    <form method="post"><input type="hidden" name="action" value="logout"><button class="ghost" type="submit">Log out</button></form>
+    <div style="display:flex;gap:8px;align-items:center"><span data-theme-slot></span><form method="post"><input type="hidden" name="action" value="logout"><button class="ghost" type="submit">Log out</button></form></div>
   </header>
   <main>
     <h1>Long link? Make it short.</h1>
