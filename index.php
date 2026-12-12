@@ -66,6 +66,16 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
   .actions { grid-column:2; grid-row:1 / span 3; display:flex; gap:8px; align-items:center; }
   .empty { color:var(--muted); text-align:center; padding:24px 0; }
   .login { max-width:380px; margin:12vh auto 0; }
+  @media (max-width:560px) {
+    header { padding:14px 16px; font-size:18px; gap:10px; }
+    header a { display:block; margin:0 0 4px !important; }
+    header button { white-space:nowrap; }
+    main { padding:0 12px 40px; }
+    h1 { font-size:26px; margin-top:12px; }
+    .card { padding:14px; }
+    .item { grid-template-columns:minmax(0,1fr); }
+    .actions { grid-column:1; grid-row:auto; }
+  }
 </style>
 </head>
 <body>
