@@ -52,7 +52,10 @@ try {
             if (!preg_match('/^[A-Za-z0-9_-]{3,30}$/', $alias)) {
                 out(400, ['error' => 'Alias must be 3-30 characters (letters, numbers, - and _).']);
             }
-            if (in_array(strtolower($alias), RESERVED, true)) out(409, ['error' => 'That alias is already taken.']);
+            // Real files and tool folders at the site root win over short links.
+            if (in_array(strtolower($alias), RESERVED, true) || file_exists(dirname(__DIR__) . '/' . $alias)) {
+                out(409, ['error' => 'That alias is already taken.']);
+            }
             try { $insert->execute([$alias, $url]); }
             catch (PDOException $e) {
                 if ($e->getCode() === '23000') out(409, ['error' => 'That alias is already taken.']);

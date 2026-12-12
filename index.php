@@ -13,7 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
-$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+// Short links live at the site root, one level above this tool's folder.
+$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '/');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -84,7 +85,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
   </main>
 <?php else: ?>
   <header>
-    <div>🔗 Link<span>Short</span></div>
+    <div><a href="../" style="color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;margin-right:14px">← All tools</a>🔗 Link<span>Short</span></div>
     <form method="post"><input type="hidden" name="action" value="logout"><button class="ghost" type="submit">Log out</button></form>
   </header>
   <main>
