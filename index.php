@@ -24,7 +24,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '
 <meta name="robots" content="noindex">
 <title>Link Shortener</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="../theme.js"></script>
+<script src="../theme.js?v=2"></script>
 <style>
   :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --brand-d:#4338ca; --ok:#059669; --err:#dc2626; }
   :root[data-theme="dark"] { --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#6366f1; --brand-d:#818cf8; }
