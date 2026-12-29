@@ -1,5 +1,7 @@
 # Link Shortener
 
+**Live (test site):** <https://tools.infy.click/link-shortener/>
+
 Turns a long link into a short one and counts its clicks (PHP + MySQL). Only someone
 with the password can create or delete links; the short links are public. Part of
 [Jugaad Box](https://github.com/santoshkrsah/Jugaad-Box).
