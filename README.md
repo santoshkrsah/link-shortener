@@ -1,6 +1,6 @@
 # Link Shortener
 
-**Live (test site):** <https://tools.infy.click/link-shortener/>
+**Live (test site):** <https://tools.infy.click/link-shortener/> · [How to use it](https://tools.infy.click/help.html#link-shortener)
 
 Turns a long link into a short one and counts its clicks (PHP + MySQL). Only someone
 with the password can create or delete links; the short links are public. Part of
